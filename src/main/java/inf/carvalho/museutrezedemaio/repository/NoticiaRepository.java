@@ -84,7 +84,7 @@ public class NoticiaRepository {
                 listaNoticias.add(noticia);
             }
 
-            return listaNoticias;""
+            return listaNoticias;
 
         } catch (SQLException e) {
             System.out.println("Erro ao listar notícias! " + e.getMessage());
@@ -200,8 +200,8 @@ public class NoticiaRepository {
 
             while (rs.next()) {
 
-                Categoria categoria = new Categoria().buscarPorId(rs.getInt("categoria_id"));
-                Usuario usuario = new Usuario().buscarPorId(rs.getInt("autor_id"));
+                Categoria categoria = new CategoriaRepository().buscarPorId(rs.getInt("categoria_id"));
+                Usuario autor = new UsuarioRepository().buscarPorId(rs.getInt("autor_id"));
 
                 Noticia noticia = new Noticia(
                         rs.getInt("id"),
@@ -243,6 +243,8 @@ public class NoticiaRepository {
     public List<Noticia> buscarPorCategoria(int id) {
 
         String query = "SELECT * FROM noticias WHERE status = 'PUBLICADA' AND categoria_id = ? ORDER BY data_publicacao DESC";
+
+        return executarConsultaLista(query, id, null);
     }
 
     public List<Noticia> buscarPorPalavra(String palavra) {
@@ -252,5 +254,7 @@ public class NoticiaRepository {
         }
 
         String query = "SELECT * FROM noticias WHERE status = 'PUBLICADA' AND (titulo LIKE ? OR resumo LIKE ? OR texto LIKE ?) ORDER BY data_publicacao DESC";
+
+        return executarConsultaLista(query, null, palavra);
     }
 }
