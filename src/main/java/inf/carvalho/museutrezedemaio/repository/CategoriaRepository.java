@@ -6,6 +6,9 @@ import inf.carvalho.museutrezedemaio.model.Categoria;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
+import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.util.List;
 
 public class CategoriaRepository {
 
@@ -27,7 +30,7 @@ public class CategoriaRepository {
             stmt.setString(1, c.getNome());
             stmt.setString(2, c.getDescricao());
 
-            stmt.execute();
+            stmt.executeUpdate();
 
         } catch (SQLException e) {
             System.out.println("Erro ao inserir categoria! " + e.getMessage());
@@ -39,16 +42,24 @@ public class CategoriaRepository {
         String query = "SELECT * FROM categorias WHERE id = ?";
 
         try {
-            PraparedStatement stmt = conn.prepareStatement(query, ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_UPDATABLE);
+            PreparedStatement stmt = conn.prepareStatement(query, ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_UPDATABLE);
 
             stmt.setInt(1, id);
             ResultSet rs = stmt.executeQuery();
 
-            rs.first();
-            return new Categoria(rs.getInt("id"), rs.getString("nome"), rs.getString("descricao"));
+            if (rs.next()) {
+                return new Categoria(
+                        rs.getInt("id"),
+                        rs.getString("nome"),
+                        rs.getString("descricao")
+                );
+            }
+
+            return null;
 
         } catch (SQLException e) {
             System.out.println("Erro ao buscar categoria por id! " + e.getMessage());
+            return null;
         }
     }
 
@@ -87,7 +98,7 @@ public class CategoriaRepository {
             stmt.setString(2, c.getDescricao());
             stmt.setInt(3, c.getId());
 
-            stmt.execute();
+            stmt.executeUpdate();
 
         } catch (SQLException e) {
             System.out.println("Erro ao editar categoria! " + e.getMessage());
@@ -102,10 +113,30 @@ public class CategoriaRepository {
             PreparedStatement stmt = conn.prepareStatement(query);
 
             stmt.setInt(1, id);
-            stmt.execute();
+            stmt.executeUpdate();
         } catch (SQLException e) {
             System.out.println("Erro ao excluir categoria! " + e.getMessage());
         }
+    }
+
+    public boolean existeNome(String nome) throws SQLException {
+
+        String query = "SELECT COUNT(*) FROM categorias WHERE nome = ?";
+
+        try (Connection conn = Conexao.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(query)) {
+
+            stmt.setString(1, nome);
+
+            try (ResultSet rs = stmt.executeQuery()) {
+
+                if (rs.next()) {
+                    return rs.getInt(1) > 0;
+                }
+            }
+        }
+
+        return false;
     }
 
 }

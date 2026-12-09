@@ -24,7 +24,7 @@ public class UsuarioRepository {
 
     public void inserir(Usuario u) {
 
-        String query = "INSERT INTO usuarios (nome, email, senha_hash, perfil, ativo, criado_em) VALUES (?, ?, ?, ?, ?, ?)";
+        String query = "INSERT INTO usuarios (nome, email, senha_hash, perfil, ativo) VALUES (?, ?, ?, ?, ?)";
 
         try {
             PreparedStatement stmt = conn.prepareStatement(query);
@@ -32,9 +32,8 @@ public class UsuarioRepository {
             stmt.setString(1, u.getNome());
             stmt.setString(2, u.getEmail());
             stmt.setString(3, u.getSenhaHash());
-            stmt.setObject(4, u.getPerfil());
+            stmt.setString(4, u.getPerfil().name());
             stmt.setBoolean(5, u.getAtivo());
-            stmt.setObject(6, u.getCriadoEm());
 
             stmt.execute();
 
@@ -77,9 +76,12 @@ public class UsuarioRepository {
             stmt.setInt(1, id);
             ResultSet rs = stmt.executeQuery();
 
-            rs.first();
-            return new Usuario(rs.getInt("id"), rs.getString("nome"), rs.getString("email"), rs.getString("senha_hash"),
-                    Perfil.valueOf(rs.getString("perfil")), rs.getBoolean("ativo"), rs.getObject("criado_em", LocalDateTime.class));
+            if (rs.next()) {
+                return new Usuario(rs.getInt("id"), rs.getString("nome"), rs.getString("email"), rs.getString("senha_hash"),
+                        Perfil.valueOf(rs.getString("perfil")), rs.getBoolean("ativo"), rs.getObject("criado_em", LocalDateTime.class));
+            }
+
+            return null;
 
         } catch (SQLException e) {
             System.out.println("Erro ao buscar usuário ID: " + id + " Erro: " + e.getMessage());
@@ -90,20 +92,16 @@ public class UsuarioRepository {
 
     public void editar(Usuario u) {
 
-        String query = "UPDATE usuarios SET nome = ?, email = ?, senha_hash = ?, perfil = ?, ativo = ? WHERE id = ?";
+        String query = "UPDATE usuarios SET nome = ?, email = ? WHERE id = ?";
 
         try {
             PreparedStatement stmt = conn.prepareStatement(query);
 
             stmt.setString(1, u.getNome());
             stmt.setString(2, u.getEmail());
-            stmt.setString(3, u.getSenhaHash());
-            stmt.setObject(4, u.getPerfil());
-            stmt.setBoolean(5, u.getAtivo());
-            stmt.setInt(6, u.getId());
+            stmt.setInt(3, u.getId());
 
-            stmt.execute();
-
+            stmt.executeUpdate();
         } catch (SQLException e) {
             System.out.println("Erro ao editar usuário! " + e.getMessage());
         }
@@ -120,6 +118,61 @@ public class UsuarioRepository {
             stmt.execute();
         } catch (SQLException e) {
             System.out.println("Erro ao excluir usuário! " + e.getMessage());
+        }
+    }
+
+    public void alterarSenha(int id, String senhaHash) {
+
+        String query = "UPDATE usuarios SET senha_hash = ? WHERE id = ?";
+
+        try {
+            PreparedStatement stmt = conn.prepareStatement(query);
+
+            stmt.setString(1, senhaHash);
+            stmt.setInt(2, id);
+
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println("Erro ao alterar senha!");
+        }
+    }
+
+
+    public Usuario buscarPorEmail(String email) {
+
+        String query = "SELECT * FROM usuarios WHERE email = ?";
+
+        try {
+            PreparedStatement stmt = conn.prepareStatement(query);
+            ResultSet rs = stmt.executeQuery();
+
+            if (rs.next()) {
+                return new Usuario(rs.getInt("id"), rs.getString("nome"), rs.getString("email"), rs.getString("senha_hash"),
+                        Perfil.valueOf(rs.getString("perfil")), rs.getBoolean("ativo"), rs.getObject("criado_em", LocalDateTime.class));
+            }
+
+            return null;
+
+        } catch (SQLException e) {
+            System.out.println("Email não encontrado! " + e.getMessage());
+            return null;
+        }
+    }
+
+    public void alterarStatus(int id, boolean ativo) {
+
+        String query = "UPDATE usuarios SET ativo = ? WHERE id = ?";
+
+        try {
+            PreparedStatement stmt = conn.prepareStatement(query);
+
+            stmt.setBoolean(1, ativo);
+            stmt.setInt(2, id);
+
+            stmt.executeUpdate();
+
+        } catch (SQLException e) {
+            System.out.println("Erro ao alterar status! " + e.getMessage());
         }
     }
 }

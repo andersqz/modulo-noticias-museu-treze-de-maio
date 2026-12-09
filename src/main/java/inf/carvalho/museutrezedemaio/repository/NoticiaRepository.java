@@ -36,7 +36,7 @@ public class NoticiaRepository {
             stmt.setString(2, n.getResumo());
             stmt.setString(3, n.getTexto());
             stmt.setString(4, n.getImagemCapa());
-            stmt.setObject(5, n.getStatus().name());
+            stmt.setString(5, n.getStatus().name());
             stmt.setBoolean(6, n.isDestaque());
             stmt.setObject(7, n.getDataPublicacao());
             stmt.setInt(8, n.getCategoria().getId());
@@ -145,7 +145,7 @@ public class NoticiaRepository {
             stmt.setString(2, n.getResumo());
             stmt.setString(3, n.getTexto());
             stmt.setString(4, n.getImagemCapa());
-            stmt.setObject(5, n.getStatus().name());
+            stmt.setString(5, n.getStatus().name());
             stmt.setBoolean(6, n.isDestaque());
             stmt.setObject(7, n.getDataPublicacao());
             stmt.setInt(8, n.getCategoria().getId());
