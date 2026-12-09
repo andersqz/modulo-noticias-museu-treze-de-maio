@@ -84,7 +84,7 @@ public class NoticiaRepository {
                 listaNoticias.add(noticia);
             }
 
-            return listaNoticias;
+            return listaNoticias;""
 
         } catch (SQLException e) {
             System.out.println("Erro ao listar notícias! " + e.getMessage());
@@ -172,5 +172,85 @@ public class NoticiaRepository {
         } catch (SQLException e) {
             System.out.println("Erro ao excluir notícia! " + e.getMessage());
         }
+    }
+
+
+    private List<Noticia> executarConsultaLista(String query, Integer categoriaId, String palavra) {
+
+        List<Noticia> listaNoticias = new ArrayList<>();
+
+        try {
+            PreparedStatement stmt = conn.prepareStatement(query);
+
+            // se a consulta for por categoria
+            if (categoriaId != null) {
+                stmt.setInt(1, categoriaId);
+            }
+
+            // se a consulta for por palavra
+            if (palavra != null) {
+                String termo = "%" + palavra.trim() + "%";
+
+                stmt.setString(1, termo);
+                stmt.setString(2, termo);
+                stmt.setString(3, termo);
+            }
+
+            ResultSet rs = stmt.executeQuery();
+
+            while (rs.next()) {
+
+                Categoria categoria = new Categoria().buscarPorId(rs.getInt("categoria_id"));
+                Usuario usuario = new Usuario().buscarPorId(rs.getInt("autor_id"));
+
+                Noticia noticia = new Noticia(
+                        rs.getInt("id"),
+                        rs.getString("titulo"),
+                        rs.getString("resumo"),
+                        rs.getString("texto"),
+                        rs.getString("imagem_capa"),
+                        categoria,
+                        autor,
+                        rs.getObject("data_publicacao", LocalDateTime.class),
+                        StatusNoticia.valueOf(rs.getString("status")),
+                        rs.getBoolean("destaque")
+                );
+
+                listaNoticias.add(noticia);
+            }
+        } catch (SQLException e) {
+            System.out.println("Erro ao consultar notícias! " + e.getMessage());
+        }
+
+        return listaNoticias;
+    }
+
+
+    public List<Noticia> listarPublicadas() {
+
+        String query = "SELECT * FROM noticias WHERE status = 'PUBLICADA' ORDER BY destaque DESC, data_publicacao DESC";
+
+        return executarConsultaLista(query, null, null);
+    }
+
+    public List<Noticia> listarDestaques() {
+
+        String query = "SELECT * FROM noticias WHERE status = 'PUBLICADA' AND destaque = TRUE ORDER BY data_publicacao DESC";
+
+        return executarConsultaLista(query, null, null);
+    }
+
+    public List<Noticia> buscarPorCategoria(int id) {
+
+        String query = "SELECT * FROM noticias WHERE status = 'PUBLICADA' AND categoria_id = ? ORDER BY data_publicacao DESC";
+    }
+
+    public List<Noticia> buscarPorPalavra(String palavra) {
+
+        if (palavra == null || palavra.isBlank()) {
+            return new ArrayList<>();
+        }
+
+        String query = "SELECT * FROM noticias WHERE status = 'PUBLICADA' AND (titulo LIKE ? OR resumo LIKE ? OR texto LIKE ?) ORDER BY data_publicacao DESC";
     }
 }
