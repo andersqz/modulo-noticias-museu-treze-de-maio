@@ -99,7 +99,6 @@ public class Usuario {
                 "id=" + id +
                 ", nome='" + nome + '\'' +
                 ", email='" + email + '\'' +
-                ", senhaHash='" + senhaHash + '\'' +
                 ", perfil=" + perfil +
                 ", ativo=" + ativo +
                 ", criadoEm=" + criadoEm +
