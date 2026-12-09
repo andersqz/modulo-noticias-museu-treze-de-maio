@@ -1,0 +1,38 @@
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="inf.carvalho.museutrezedemaio.controller.MeuPerfilController" styleClass="page-root">
+    <top>
+        <HBox alignment="CENTER_LEFT" styleClass="content-header">
+            <padding><Insets top="22" right="26" bottom="18" left="26"/></padding>
+            <Label text="Meu perfil" styleClass="page-title" HBox.hgrow="ALWAYS"/>
+            <Button text="Voltar" onAction="#onVoltar" styleClass="secondary-button"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="14" maxWidth="620" BorderPane.alignment="TOP_CENTER" styleClass="profile-panel">
+            <padding><Insets top="28" right="34" bottom="30" left="34"/></padding>
+            <Label text="Dados pessoais" styleClass="section-title"/>
+            <Label text="Nome" styleClass="field-label"/>
+            <TextField fx:id="nomeField" promptText="Nome completo"/>
+            <Label text="E-mail" styleClass="field-label"/>
+            <TextField fx:id="emailField" promptText="E-mail"/>
+            <Button text="Salvar dados pessoais" onAction="#onSalvarDados" styleClass="primary-button" maxWidth="Infinity"/>
+            <Separator/>
+            <Label text="Alterar senha" styleClass="section-title"/>
+            <PasswordField fx:id="senhaAtualField" promptText="Senha atual"/>
+            <PasswordField fx:id="novaSenhaField" promptText="Nova senha (mínimo 8 caracteres)"/>
+            <PasswordField fx:id="confirmarSenhaField" promptText="Confirmar nova senha"/>
+            <Button text="Alterar senha" onAction="#onAlterarSenha" styleClass="secondary-button" maxWidth="Infinity"/>
+            <Label fx:id="mensagemLabel" wrapText="true" styleClass="message-label"/>
+        </VBox>
+    </center>
+</BorderPane>

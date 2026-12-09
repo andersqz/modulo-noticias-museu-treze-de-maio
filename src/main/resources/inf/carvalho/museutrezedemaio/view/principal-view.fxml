@@ -1,0 +1,35 @@
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="inf.carvalho.museutrezedemaio.controller.PrincipalController" styleClass="page-root">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12" styleClass="topbar">
+            <padding><Insets top="18" right="26" bottom="18" left="26"/></padding>
+            <VBox HBox.hgrow="ALWAYS" spacing="3">
+                <Label text="MUSEU TREZE DE MAIO" styleClass="brand-title"/>
+                <Label text="Módulo de Notícias" styleClass="muted-label"/>
+            </VBox>
+            <Button text="Meu perfil" onAction="#onMeuPerfil" styleClass="secondary-button"/>
+            <Button text="Sair" onAction="#onSair" styleClass="danger-button"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox alignment="CENTER" spacing="22">
+            <padding><Insets top="30" right="40" bottom="40" left="40"/></padding>
+            <Label fx:id="saudacaoLabel" text="Olá!" styleClass="page-title"/>
+            <Label fx:id="perfilLabel" text="Perfil" styleClass="muted-label"/>
+            <GridPane hgap="16" vgap="16" alignment="CENTER">
+                <Button text="Feed de notícias" onAction="#onAbrirFeed" prefWidth="230" prefHeight="100" styleClass="menu-card" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <Button fx:id="gerenciarNoticiasButton" text="Gerenciar notícias" onAction="#onGerenciarNoticias" prefWidth="230" prefHeight="100" styleClass="menu-card" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                <Button fx:id="categoriasButton" text="Gerenciar categorias" onAction="#onGerenciarCategorias" prefWidth="230" prefHeight="100" styleClass="menu-card" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <Button fx:id="usuariosButton" text="Gerenciar usuários" onAction="#onGerenciarUsuarios" prefWidth="230" prefHeight="100" styleClass="menu-card" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+            </GridPane>
+        </VBox>
+    </center>
+</BorderPane>

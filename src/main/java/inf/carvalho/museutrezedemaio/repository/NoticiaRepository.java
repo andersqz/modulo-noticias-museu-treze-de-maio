@@ -257,4 +257,5 @@ public class NoticiaRepository {
 
         return executarConsultaLista(query, null, palavra);
     }
+
 }

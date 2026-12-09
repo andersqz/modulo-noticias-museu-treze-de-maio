@@ -1,0 +1,31 @@
+/* Identidade visual inicial do módulo de notícias */
+.root, .page-root, .login-root {
+    -fx-font-family: "Arial";
+    -fx-background-color: #f4f1eb;
+}
+.login-root { -fx-background-color: linear-gradient(to bottom right, #f4f1eb, #e9dfd0); }
+.login-title, .brand-title { -fx-font-size: 23px; -fx-font-weight: bold; -fx-text-fill: #542b24; }
+.login-subtitle { -fx-font-size: 15px; -fx-text-fill: #76584b; }
+.page-title { -fx-font-size: 25px; -fx-font-weight: bold; -fx-text-fill: #542b24; }
+.section-title { -fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #542b24; }
+.lead-text { -fx-font-size: 16px; -fx-text-fill: #5d514b; }
+.muted-label { -fx-text-fill: #766d66; }
+.field-label { -fx-font-weight: bold; -fx-text-fill: #55443c; }
+.message-label { -fx-text-fill: #8b2525; }
+.topbar, .content-header { -fx-background-color: #fffdfa; -fx-border-color: transparent transparent #ded4c8 transparent; -fx-border-width: 0 0 1 0; }
+.form-panel, .profile-panel { -fx-background-color: #fffdfa; -fx-background-radius: 10; -fx-border-color: #e1d7cb; -fx-border-radius: 10; -fx-padding: 18; }
+.text-field, .password-field, .text-area, .combo-box { -fx-background-radius: 6; -fx-border-radius: 6; -fx-border-color: #d5c9bc; -fx-background-color: white; }
+.button { -fx-cursor: hand; -fx-background-radius: 6; -fx-padding: 9 15 9 15; }
+.primary-button { -fx-background-color: #71382d; -fx-text-fill: white; -fx-font-weight: bold; }
+.primary-button:hover { -fx-background-color: #8a493b; }
+.secondary-button { -fx-background-color: #e8dfd4; -fx-text-fill: #4e3931; }
+.secondary-button:hover { -fx-background-color: #dcd0c2; }
+.danger-button { -fx-background-color: #9b3434; -fx-text-fill: white; }
+.link-button { -fx-background-color: transparent; -fx-text-fill: #71382d; -fx-underline: true; }
+.menu-card { -fx-background-color: #fffdfa; -fx-border-color: #d8c9bb; -fx-border-radius: 10; -fx-background-radius: 10; -fx-text-fill: #542b24; -fx-font-size: 16px; -fx-font-weight: bold; }
+.menu-card:hover { -fx-background-color: #efe5d9; }
+.table-view { -fx-background-color: #fffdfa; -fx-border-color: #ded4c8; -fx-border-radius: 6; }
+.table-view .column-header-background { -fx-background-color: #e9dfd4; }
+.table-view .column-header, .table-view .filler { -fx-background-color: #e9dfd4; }
+.table-row-cell:selected { -fx-background-color: #d8c1b2; }
+.article-text { -fx-font-size: 14px; -fx-control-inner-background: #fffdfa; -fx-border-color: #e1d7cb; }

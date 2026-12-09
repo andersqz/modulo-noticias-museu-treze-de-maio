@@ -1,0 +1,47 @@
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="inf.carvalho.museutrezedemaio.controller.GerenciarNoticiasController" styleClass="page-root">
+    <top>
+        <VBox spacing="12" styleClass="content-header">
+            <padding><Insets top="22" right="24" bottom="16" left="24"/></padding>
+            <HBox alignment="CENTER_LEFT">
+                <Label text="Gerenciar notícias" styleClass="page-title" HBox.hgrow="ALWAYS"/>
+                <Button text="Voltar" onAction="#onVoltar" styleClass="secondary-button"/>
+            </HBox>
+            <HBox spacing="8">
+                <Button text="Nova notícia" onAction="#onNova" styleClass="primary-button"/>
+                <Button text="Editar" onAction="#onEditar" styleClass="secondary-button"/>
+                <Button text="Publicar" onAction="#onPublicar" styleClass="secondary-button"/>
+                <Button text="Arquivar" onAction="#onArquivar" styleClass="secondary-button"/>
+                <Button text="Alternar destaque" onAction="#onDestaque" styleClass="secondary-button"/>
+                <Button text="Visualizar" onAction="#onVisualizar" styleClass="secondary-button"/>
+                <Button text="Excluir" onAction="#onExcluir" styleClass="danger-button"/>
+                <Button text="Atualizar" onAction="#onAtualizar" styleClass="secondary-button"/>
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <VBox spacing="10">
+            <padding><Insets top="10" right="24" bottom="20" left="24"/></padding>
+            <TableView fx:id="noticiasTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="tituloColumn" text="Título" prefWidth="280"/>
+                    <TableColumn fx:id="categoriaColumn" text="Categoria" prefWidth="140"/>
+                    <TableColumn fx:id="statusColumn" text="Status" prefWidth="110"/>
+                    <TableColumn fx:id="autorColumn" text="Autor" prefWidth="150"/>
+                    <TableColumn fx:id="dataColumn" text="Publicação" prefWidth="150"/>
+                    <TableColumn fx:id="destaqueColumn" text="Destaque" prefWidth="90"/>
+                </columns>
+            </TableView>
+            <Label fx:id="mensagemLabel" text="" styleClass="muted-label"/>
+        </VBox>
+    </center>
+</BorderPane>

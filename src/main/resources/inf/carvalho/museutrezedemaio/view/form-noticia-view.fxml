@@ -1,0 +1,40 @@
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="inf.carvalho.museutrezedemaio.controller.FormularioNoticiaController" styleClass="page-root">
+    <top>
+        <VBox spacing="8" styleClass="content-header">
+            <padding><Insets top="22" right="28" bottom="16" left="28"/></padding>
+            <Label fx:id="tituloTelaLabel" text="Cadastrar notícia" styleClass="page-title"/>
+            <Label text="Notícias novas são salvas como rascunho. A publicação é feita na tela de gerenciamento." styleClass="muted-label" wrapText="true"/>
+        </VBox>
+    </top>
+    <center>
+        <VBox spacing="12">
+            <padding><Insets top="8" right="28" bottom="24" left="28"/></padding>
+            <Label text="Título" styleClass="field-label"/>
+            <TextField fx:id="tituloField" promptText="Título da notícia"/>
+            <Label text="Resumo (até 500 caracteres)" styleClass="field-label"/>
+            <TextArea fx:id="resumoArea" promptText="Resumo para apresentar no feed" prefRowCount="3" wrapText="true"/>
+            <Label text="Texto completo" styleClass="field-label"/>
+            <TextArea fx:id="textoArea" promptText="Conteúdo completo da notícia" prefRowCount="10" wrapText="true" VBox.vgrow="ALWAYS"/>
+            <Label text="Categoria" styleClass="field-label"/>
+            <ComboBox fx:id="categoriaCombo" promptText="Selecione uma categoria" maxWidth="Infinity"/>
+            <Label text="Imagem de capa (caminho ou URL)" styleClass="field-label"/>
+            <TextField fx:id="imagemField" promptText="Opcional; caminho/URL da imagem"/>
+            <Label fx:id="mensagemLabel" wrapText="true" styleClass="message-label"/>
+            <HBox alignment="CENTER_RIGHT" spacing="10">
+                <Button text="Cancelar" onAction="#onCancelar" styleClass="secondary-button"/>
+                <Button text="Salvar rascunho" onAction="#onSalvar" styleClass="primary-button"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

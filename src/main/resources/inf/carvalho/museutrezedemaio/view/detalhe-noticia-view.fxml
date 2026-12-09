@@ -1,0 +1,33 @@
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="inf.carvalho.museutrezedemaio.controller.DetalheNoticiaController" styleClass="page-root">
+    <top>
+        <VBox spacing="8" styleClass="content-header">
+            <padding><Insets top="24" right="34" bottom="20" left="34"/></padding>
+            <Button text="Voltar ao feed" onAction="#onVoltar" styleClass="secondary-button" maxWidth="150"/>
+            <Label fx:id="tituloLabel" text="Título da notícia" wrapText="true" styleClass="page-title"/>
+            <Label fx:id="resumoLabel" text="Resumo" wrapText="true" styleClass="lead-text"/>
+            <Label fx:id="categoriaLabel" text="Categoria" styleClass="muted-label"/>
+            <Label fx:id="autorLabel" text="Autor" styleClass="muted-label"/>
+            <Label fx:id="dataLabel" text="Data" styleClass="muted-label"/>
+            <Label fx:id="mensagemLabel" wrapText="true" styleClass="message-label"/>
+        </VBox>
+    </top>
+    <center>
+        <ScrollPane fitToWidth="true">
+            <content>
+                <VBox>
+                    <padding><Insets top="10" right="34" bottom="30" left="34"/></padding>
+                    <TextArea fx:id="textoArea" editable="false" wrapText="true" prefRowCount="20" styleClass="article-text"/>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>

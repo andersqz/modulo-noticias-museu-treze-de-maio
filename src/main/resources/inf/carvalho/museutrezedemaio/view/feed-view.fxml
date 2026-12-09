@@ -1,0 +1,46 @@
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="inf.carvalho.museutrezedemaio.controller.FeedController" styleClass="page-root">
+    <top>
+        <VBox spacing="14" styleClass="content-header">
+            <padding><Insets top="22" right="26" bottom="18" left="26"/></padding>
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <Label text="Feed de notícias" styleClass="page-title" HBox.hgrow="ALWAYS"/>
+                <Button text="Voltar" onAction="#onVoltar" styleClass="secondary-button"/>
+            </HBox>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="pesquisaField" promptText="Pesquisar por palavra-chave..." HBox.hgrow="ALWAYS" onAction="#onPesquisar"/>
+                <ComboBox fx:id="categoriaCombo" promptText="Todas as categorias" prefWidth="220"/>
+                <Button text="Pesquisar" onAction="#onPesquisar" styleClass="primary-button"/>
+                <Button text="Limpar" onAction="#onLimpar" styleClass="secondary-button"/>
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <VBox spacing="10">
+            <padding><Insets top="10" right="26" bottom="22" left="26"/></padding>
+            <TableView fx:id="noticiasTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="tituloColumn" text="Título" prefWidth="430"/>
+                    <TableColumn fx:id="categoriaColumn" text="Categoria" prefWidth="190"/>
+                    <TableColumn fx:id="dataColumn" text="Publicação" prefWidth="170"/>
+                    <TableColumn fx:id="destaqueColumn" text="Destaque" prefWidth="100"/>
+                </columns>
+            </TableView>
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <Label fx:id="resultadoLabel" text="" HBox.hgrow="ALWAYS" styleClass="muted-label"/>
+                <Button text="Visualizar notícia selecionada" onAction="#onAbrirNoticia" styleClass="primary-button"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

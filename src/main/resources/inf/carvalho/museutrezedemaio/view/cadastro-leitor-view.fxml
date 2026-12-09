@@ -1,0 +1,21 @@
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="inf.carvalho.museutrezedemaio.controller.CadastroLeitorController"
+      alignment="CENTER" spacing="12" prefWidth="480" prefHeight="620" styleClass="login-root">
+    <padding><Insets top="32" right="48" bottom="32" left="48"/></padding>
+    <Label text="Criar conta" styleClass="login-title"/>
+    <Label text="O cadastro público cria uma conta com perfil LEITOR." wrapText="true" styleClass="muted-label"/>
+    <TextField fx:id="nomeField" promptText="Nome completo" maxWidth="340" styleClass="field"/>
+    <TextField fx:id="emailField" promptText="E-mail" maxWidth="340" styleClass="field"/>
+    <PasswordField fx:id="senhaField" promptText="Senha (mínimo 8 caracteres)" maxWidth="340" styleClass="field"/>
+    <PasswordField fx:id="confirmarSenhaField" promptText="Confirmar senha" maxWidth="340" styleClass="field"/>
+    <Button text="Cadastrar" onAction="#onCadastrar" maxWidth="340" styleClass="primary-button"/>
+    <Label fx:id="mensagemLabel" wrapText="true" maxWidth="340" styleClass="message-label"/>
+    <Button text="Voltar ao login" onAction="#onVoltar" styleClass="link-button"/>
+</VBox>

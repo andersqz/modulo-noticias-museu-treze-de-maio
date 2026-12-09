@@ -15,7 +15,7 @@ public class CategoriaRepository {
     Conexao conexao;
     Connection conn;
 
-    public CategoriaRepository() throws SQLException {
+    public CategoriaRepository() {
         conexao = new Conexao();
         conn = conexao.getConexao();
     }

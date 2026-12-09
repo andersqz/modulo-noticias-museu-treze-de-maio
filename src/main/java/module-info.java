@@ -8,4 +8,6 @@ module inf.carvalho.museutrezedemaio {
 
     opens inf.carvalho.museutrezedemaio to javafx.fxml;
     exports inf.carvalho.museutrezedemaio;
+
+    opens inf.carvalho.museutrezedemaio.controller to javafx.fxml;
 }
