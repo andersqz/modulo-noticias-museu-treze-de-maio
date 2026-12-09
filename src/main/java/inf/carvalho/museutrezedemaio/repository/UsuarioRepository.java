@@ -137,6 +137,32 @@ public class UsuarioRepository {
         }
     }
 
+    /** melhorar todos os metodos de todos os repositorios para usar try-with-resources como esse abaixo
+    public Usuario buscarPorEmail(String email) {
+        String query = "SELECT * FROM usuarios WHERE email = ?";
+
+        try (PreparedStatement stmt = conn.prepareStatement(query)) {
+            stmt.setString(1, email);
+
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    return new Usuario(
+                            rs.getInt("id"),
+                            rs.getString("nome"),
+                            rs.getString("email"),
+                            rs.getString("senha_hash"),
+                            Perfil.valueOf(rs.getString("perfil")),
+                            rs.getBoolean("ativo"),
+                            rs.getObject("criado_em", LocalDateTime.class)
+                    );
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("Erro ao buscar e-mail no banco: " + e.getMessage());
+        }
+
+        return null;
+    }**/
 
     public Usuario buscarPorEmail(String email) {
 
@@ -144,17 +170,27 @@ public class UsuarioRepository {
 
         try {
             PreparedStatement stmt = conn.prepareStatement(query);
+
+            stmt.setString(1, email);
+
             ResultSet rs = stmt.executeQuery();
 
             if (rs.next()) {
-                return new Usuario(rs.getInt("id"), rs.getString("nome"), rs.getString("email"), rs.getString("senha_hash"),
-                        Perfil.valueOf(rs.getString("perfil")), rs.getBoolean("ativo"), rs.getObject("criado_em", LocalDateTime.class));
+                return new Usuario(
+                        rs.getInt("id"),
+                        rs.getString("nome"),
+                        rs.getString("email"),
+                        rs.getString("senha_hash"),
+                        Perfil.valueOf(rs.getString("perfil")),
+                        rs.getBoolean("ativo"),
+                        rs.getObject("criado_em", LocalDateTime.class)
+                );
             }
 
             return null;
 
         } catch (SQLException e) {
-            System.out.println("Email não encontrado! " + e.getMessage());
+            System.out.println("Erro ao buscar usuário por email! " + e.getMessage());
             return null;
         }
     }

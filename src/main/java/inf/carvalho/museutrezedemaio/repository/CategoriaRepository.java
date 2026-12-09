@@ -119,13 +119,13 @@ public class CategoriaRepository {
         }
     }
 
-    public boolean existeNome(String nome) throws SQLException {
+    public boolean existeNome(String nome) {
 
         String query = "SELECT COUNT(*) FROM categorias WHERE nome = ?";
 
-        try (Connection conn = Conexao.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(query)) {
+        try {
 
+            PreparedStatement stmt = conn.prepareStatement(query);
             stmt.setString(1, nome);
 
             try (ResultSet rs = stmt.executeQuery()) {
@@ -134,6 +134,9 @@ public class CategoriaRepository {
                     return rs.getInt(1) > 0;
                 }
             }
+        } catch (SQLException e) {
+            System.out.println("Erro ao verificar existencia de categoria! " + e.getMessage());
+            return false;
         }
 
         return false;
