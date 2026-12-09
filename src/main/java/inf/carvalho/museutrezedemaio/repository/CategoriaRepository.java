@@ -34,6 +34,24 @@ public class CategoriaRepository {
         }
     }
 
+    public Categoria buscarPorId(int id) {
+
+        String query = "SELECT * FROM categorias WHERE id = ?";
+
+        try {
+            PraparedStatement stmt = conn.prepareStatement(query, ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_UPDATABLE);
+
+            stmt.setInt(1, id);
+            ResultSet rs = stmt.executeQuery();
+
+            rs.first();
+            return new Categoria(rs.getInt("id"), rs.getString("nome"), rs.getString("descricao"));
+
+        } catch (SQLException e) {
+            System.out.println("Erro ao buscar categoria por id! " + e.getMessage());
+        }
+    }
+
     public List<Categoria> listarTodas() {
 
         String query = "SELECT * FROM categorias";

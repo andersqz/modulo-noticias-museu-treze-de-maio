@@ -109,4 +109,17 @@ public class UsuarioRepository {
         }
     }
 
-    public void excluir}
+    public void excluir(int id) {
+
+        String query = "DELETE FROM usuarios WHERE id = ?";
+
+        try {
+            PreparedStatement stmt = conn.prepareStatement(query);
+
+            stmt.setInt(1, id);
+            stmt.execute();
+        } catch (SQLException e) {
+            System.out.println("Erro ao excluir usuário! " + e.getMessage());
+        }
+    }
+}
